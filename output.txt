@@ -1,0 +1,5 @@
+Line 2 differs:
+  file1.txt: C programming is fun
+  file2.txt: C programming is easy
+Line 5: file2.txt has extra line -> Extra line five
+Line 6: file2.txt has extra line -> Extra line six
