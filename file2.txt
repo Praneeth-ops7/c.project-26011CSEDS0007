@@ -1,0 +1,6 @@
+Hello world
+C programming is easy
+Apples are red
+End of common text
+Extra line five
+Extra line six

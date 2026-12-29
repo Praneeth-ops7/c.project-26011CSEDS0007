@@ -1,0 +1,4 @@
+Hello world
+C programming is fun
+Apples are red
+End of common text
