@@ -1,0 +1,53 @@
+#include <stdio.h>
+#include <string.h>
+
+int main() {
+    FILE *f1, *f2;
+    char line1[200], line2[200];
+    int lineNum = 1;
+    int diff = 0;
+
+    f1 = fopen("file1.txt", "r");
+    f2 = fopen("file2.txt", "r");
+
+    if (f1 == NULL || f2 == NULL) {
+        printf("Error opening files.\n");
+        return 1;
+    }
+
+    while (1) {
+        char *r1 = fgets(line1, sizeof(line1), f1);
+        char *r2 = fgets(line2, sizeof(line2), f2);
+
+        /* Both files ended */
+        if (r1 == NULL && r2 == NULL) {
+            break;
+        }
+
+        /* One file has extra lines */
+        if (r1 == NULL) {
+            printf("Line %d: file2.txt has extra line -> %s", lineNum, line2);
+            diff = 1;
+        } else if (r2 == NULL) {
+            printf("Line %d: file1.txt has extra line -> %s", lineNum, line1);
+            diff = 1;
+        }
+        /* Both files have a line to compare */
+        else if (strcmp(line1, line2) != 0) {
+            printf("Line %d differs:\n", lineNum);
+            printf("  file1.txt: %s", line1);
+            printf("  file2.txt: %s", line2);
+            diff = 1;
+        }
+
+        lineNum++;
+    }
+
+    if (diff == 0) {
+        printf("Both files are identical.\n");
+    }
+
+    fclose(f1);
+    fclose(f2);
+    return 0;
+}
